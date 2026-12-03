@@ -19,4 +19,7 @@ tags:
 hugoblox:
   ids:
     doi: 10.1016/j.specom.2018.05.007
+links:
+- type: pdf
+  url: "https://zenodo.org/api/records/3687305/files/SpeechComm.pdf/content"
 ---

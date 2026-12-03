@@ -20,4 +20,7 @@ tags:
 hugoblox:
   ids:
     doi: 10.1007/s11071-020-05691-7
+links:
+- type: pdf
+  url: "https://zenodo.org/api/records/4046037/files/nld_perez2020.pdf/content"
 ---

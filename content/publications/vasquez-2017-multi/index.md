@@ -28,4 +28,8 @@ tags:
 hugoblox:
   ids:
     doi: 10.1109/icassp.2017.7952700
+links:
+- type: pdf
+  url: "https://eprints.whiterose.ac.uk/id/eprint/119848/1/ICASSP_2017_GCCA.pdf"
+abstract: "Information from different bio–signals such as speech, handwriting, and gait have been used to monitor the state of Parkinson’s disease (PD) patients, however, all the multimodal bio–signals may not always be available. We propose a method based on multi-view representation learning via generalized canonical correlation analysis (GCCA) for learning a representation of features extracted from handwriting and gait that can be used as a complement to speech–based features. Three different problems are addressed: classification of PD patients vs. healthy controls, prediction of the neurological state of PD patients according to the UPDRS score, and the prediction of a modified version of the Frenchay dysarthria assessment (m-FDA). According to the results, the proposed approach is suitable to improve the results in the addressed problems, specially in the prediction of the UPDRS, and m-FDA scores."
 ---

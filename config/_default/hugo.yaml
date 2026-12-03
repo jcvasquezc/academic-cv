@@ -6,7 +6,7 @@
 # Website name (set in params.yaml under hugoblox.branding.name)
 title: 'Dr. Juan Camilo Vasquez-Correa - Personal Website'
 # Website URL
-baseURL: 'https://jcvasquezc.github.io/academic-cv/'
+baseURL: 'https://jcvasquezc.github.io/'
 
 ############################
 ## LANGUAGE
@@ -45,7 +45,7 @@ footnotereturnlinkcontents: <sup>^</sup>
 ignoreFiles: [".ipynb_checkpoints$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$"]
 disableAliases: true
 outputs:
-  home: [HTML, RSS, headers, redirects, backlinks]
+  home: [HTML, RSS, LLM, headers, redirects, backlinks]
   section: [HTML, RSS]
 imaging:
   resampleFilter: lanczos

@@ -1,0 +1,40 @@
+{{/*
+  Google Scholar (Highwire Press) meta tags for publication pages.
+  Scholar's crawler reads these to index a page as a paper and attach it to your profile.
+  https://scholar.google.com/intl/en/scholar/inclusion.html#indexing
+*/}}
+{{- if and .IsPage (eq .Section "publications") -}}
+{{- $me := hugo.Data.authors.me -}}
+<meta name="citation_title" content="{{ .Title }}">
+{{- range .Params.authors }}
+  {{- if eq . "me" }}
+<meta name="citation_author" content="{{ $me.name.family }}, {{ $me.name.given }}">
+  {{- else }}
+<meta name="citation_author" content="{{ . }}">
+  {{- end }}
+{{- end }}
+<meta name="citation_publication_date" content="{{ .Date.Format "2006/01/02" }}">
+{{- $pub := partial "functions/resolve_publication.html" . }}
+{{- $type := "" }}{{ with .Params.publication_types }}{{ $type = index . 0 }}{{ end }}
+{{- with $pub.name }}
+  {{- if eq $type "article-journal" }}
+<meta name="citation_journal_title" content="{{ . }}">
+  {{- else if eq $type "chapter" }}
+<meta name="citation_inbook_title" content="{{ . }}">
+  {{- else }}
+<meta name="citation_conference_title" content="{{ . }}">
+  {{- end }}
+{{- end }}
+{{- with $pub.volume }}<meta name="citation_volume" content="{{ . }}">{{ end }}
+{{- with $pub.issue }}<meta name="citation_issue" content="{{ . }}">{{ end }}
+{{- with $pub.publisher }}<meta name="citation_publisher" content="{{ . }}">{{ end }}
+{{- with .Param "hugoblox.ids.doi" }}
+<meta name="citation_doi" content="{{ . }}">
+{{- end }}
+{{- range .Params.links }}
+  {{- if and (reflect.IsMap .) (eq .type "pdf") .url }}
+<meta name="citation_pdf_url" content="{{ .url }}">
+  {{- end }}
+{{- end }}
+<meta name="citation_abstract_html_url" content="{{ .Permalink }}">
+{{- end -}}

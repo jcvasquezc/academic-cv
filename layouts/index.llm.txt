@@ -1,0 +1,62 @@
+{{- /*
+  llms.txt (https://llmstxt.org): a plain-text summary of this site for AI assistants.
+  Overrides the HugoBlox default. Generated from data/authors/me.yaml, projects and publications.
+*/ -}}
+{{- $me := hugo.Data.authors.me -}}
+{{- $ai := site.Params.hugoblox.seo.ai | default dict -}}
+# {{ $me.name.display }}{{ with $me.postnominals }}, {{ delimit . ", " }}{{ end }}
+
+> {{ site.Params.hugoblox.identity.description }}
+{{ with $ai.note }}
+{{ . | plainify }}
+{{ end }}
+Also published as: Juan Camilo Vásquez-Correa, J. C. Vásquez-Correa, Camilo Vasquez.
+
+## About
+
+{{ $me.bio | plainify | replaceRE `\s+` " " | strings.TrimSpace }}
+
+- Current role: {{ (index $me.experience 0).role }}, {{ (index $me.experience 0).org }}
+- Website: {{ "" | absURL }}
+- CV (PDF): {{ "uploads/resume.pdf" | absURL }}
+{{- range $me.links }}
+- {{ with .label }}{{ replace . "E-mail Me" "Email" }}{{ else }}{{ index (split .icon "/") (sub (len (split .icon "/")) 1) | humanize }}{{ end }}: {{ .url | replaceRE "^mailto:" "" }}
+{{- end }}
+
+## Research interests
+{{ range $k, $v := $me.interests }}
+- {{ $k }}: {{ $v }}
+{{- end }}
+
+## Experience
+{{ range $me.experience }}
+- {{ .role }}, {{ .org }} ({{ .start }} – {{ .end | default "present" }})
+{{- end }}
+
+## Education
+{{ range $me.education }}
+- {{ .degree }}, {{ .institution }} ({{ .start }} – {{ .end }})
+{{- end }}
+
+## Awards
+{{ range $me.awards }}
+- {{ .date }}: {{ .title }} ({{ .awarder }}). {{ .summary }}
+{{- end }}
+
+## Research projects
+{{ range (where site.RegularPages "Section" "projects").ByDate.Reverse }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Summary | plainify | replaceRE `\s+` " " | strings.TrimSpace }}
+{{- end }}
+
+## Publications
+{{ range (where site.RegularPages "Section" "publications").ByDate.Reverse }}
+{{- $pub := partial "functions/resolve_publication.html" . }}
+- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006" }}){{ with $pub.name }}. {{ . }}{{ end }}{{ with .Param "hugoblox.ids.doi" }}. DOI: {{ . }}{{ end }}
+{{- end }}
+
+## Optional
+
+- [Experience page]({{ "experience/" | absURL }})
+- [All publications, filterable]({{ "publications/" | absURL }})
+- [Projects]({{ "projects/" | absURL }})
+- [News]({{ "blog/" | absURL }})

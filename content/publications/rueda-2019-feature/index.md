@@ -20,4 +20,7 @@ tags:
 hugoblox:
   ids:
     doi: 10.21437/interspeech.2019-2490
+links:
+- type: pdf
+  url: "https://www.isca-archive.org/interspeech_2019/rueda19_interspeech.pdf"
 ---

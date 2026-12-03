@@ -26,4 +26,7 @@ tags:
 hugoblox:
   ids:
     doi: 10.1016/j.softx.2017.08.004
+links:
+- type: pdf
+  url: "https://eprints.whiterose.ac.uk/id/eprint/125611/8/preprint-DSP.pdf"
 ---

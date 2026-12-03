@@ -34,6 +34,8 @@ hugoblox:
     doi: 10.3390/s23041843
 
 links: 
+- type: pdf
+  url: "https://www.mdpi.com/1424-8220/23/4/1843/pdf"
 - type: source
   url: https://www.mdpi.com/1424-8220/23/4/1843
 

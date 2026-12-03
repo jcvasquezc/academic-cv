@@ -1,0 +1,84 @@
+{{/*
+  ProfilePage + Person structured data (schema.org JSON-LD) on the homepage.
+  Helps Google build a knowledge panel and helps AI assistants identify you as one person
+  across your profiles. Source of truth: data/authors/me.yaml (+ the few extras below).
+*/}}
+{{- if .IsHome -}}
+{{- $me := hugo.Data.authors.me -}}
+{{- $profile := partial "functions/get_author_profile" "me" -}}
+
+{{/* Extras not stored in me.yaml */}}
+{{- $alternateNames := slice "Juan Camilo Vásquez-Correa" "Juan Camilo Vásquez Correa" "J. C. Vásquez-Correa" "J. C. Vasquez-Correa" "Juan C. Vasquez-Correa" "Camilo Vasquez" -}}
+{{- $extraProfiles := slice
+  "https://www.vicomtech.org/es/vicomtech/equipo/1193"
+  "https://lme.tf.fau.de/phd-gallery/juan-camilo-vasquez-correa/"
+-}}
+
+{{/* sameAs: every http(s) profile link from me.yaml, plus extras */}}
+{{- $sameAs := slice -}}
+{{- range $me.links -}}
+  {{- if hasPrefix .url "http" -}}{{- $sameAs = $sameAs | append .url -}}{{- end -}}
+{{- end -}}
+{{- range $extraProfiles -}}{{- if not (in $sameAs .) -}}{{- $sameAs = $sameAs | append . -}}{{- end -}}{{- end -}}
+
+{{- $alumni := slice -}}
+{{- $seenInst := slice -}}
+{{- range $me.education -}}
+  {{- range split .institution "&" -}}
+    {{- $inst := strings.TrimSpace (replace . ", Colombia" "") -}}
+    {{- if not (in $seenInst $inst) -}}
+      {{- $seenInst = $seenInst | append $inst -}}
+      {{- $alumni = $alumni | append (dict "@type" "CollegeOrUniversity" "name" $inst) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $knowsAbout := slice -}}
+{{- range $k, $v := $me.interests -}}{{- $knowsAbout = $knowsAbout | append $k -}}{{- end -}}
+{{- $knowsAbout = $knowsAbout | append "Automatic Speech Recognition" "Speech Processing" "Emotion Recognition" "Speaker Verification" "Voice Anti-Spoofing" "Pathological Speech Processing" "Parkinson's Disease" "Deep Learning" -}}
+
+{{- $person := dict
+  "@type" "Person"
+  "@id" (printf "%s#person" site.Home.Permalink)
+  "name" $me.name.display
+  "givenName" $me.name.given
+  "familyName" $me.name.family
+  "honorificPrefix" "Dr."
+  "honorificSuffix" "PhD"
+  "alternateName" $alternateNames
+  "jobTitle" "Associate Researcher in Speech Technologies"
+  "description" (site.Params.hugoblox.identity.description | default "")
+  "url" site.Home.Permalink
+  "sameAs" $sameAs
+  "knowsAbout" $knowsAbout
+  "alumniOf" $alumni
+  "knowsLanguage" (slice "es" "en")
+-}}
+{{- with $me.affiliations -}}
+  {{- $org := index . 0 -}}
+  {{- $person = merge $person (dict
+    "worksFor" (dict "@type" "Organization" "name" $org.name "url" $org.url)
+    "affiliation" (dict "@type" "Organization" "name" $org.name "url" $org.url)) -}}
+{{- end -}}
+{{- with $profile.avatar -}}
+  {{- $person = merge $person (dict "image" (.Fill "400x400 Center").Permalink) -}}
+{{- end -}}
+{{- with $me.links -}}
+  {{- range . -}}
+    {{- if hasPrefix .url "mailto:" -}}{{- $person = merge $person (dict "email" .url) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $awards := slice -}}
+{{- range $me.awards -}}{{- $awards = $awards | append (printf "%s (%s %s)" .title .awarder .date) -}}{{- end -}}
+{{- with $awards -}}{{- $person = merge $person (dict "award" .) -}}{{- end -}}
+
+{{- $doc := dict
+  "@context" "https://schema.org"
+  "@type" "ProfilePage"
+  "url" site.Home.Permalink
+  "name" site.Params.hugoblox.seo.title
+  "mainEntity" $person
+-}}
+<script type="application/ld+json">{{ $doc | jsonify | safeJS }}</script>
+{{- end -}}

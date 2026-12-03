@@ -21,7 +21,7 @@ hugoblox:
     # Short tagline displayed on your site
     tagline: "Associate Researcher in Speech Technologies at Vicomtech"
     # Site meta description for search engines and social sharing
-    description: "AI research | Speech and Natural Language Processing |  PhD in Computer Science"
+    description: "Dr. Juan Camilo Vasquez-Correa is an AI researcher at Vicomtech working on speech recognition, emotion-aware avatar animation, voice anti-spoofing and speech-based health assessment."
     # Social accounts (used for meta tags like Twitter Cards)
     social:
       linkedin: "https://www.linkedin.com/in/jcvasquezc/" # Twitter/X handle for Twitter Cards (without @)

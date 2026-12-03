@@ -64,4 +64,4 @@ Factory floors are notoriously loud, making voice commands for robots highly unr
 A big thank you to the organizers of TSD 2026 for hosting such a great event. I leave Brno feeling inspired by the conversations I had and the groundbreaking research being done across our field. 
 
 **Tags:**
-[#SpeechRecognition](https://jcvasquezc.github.io/academic-cv/tags/automatic-speech-recognition/) [#Deeplearning](https://jcvasquezc.github.io/academic-cv/tags/deep-learning/) [#robotics](https://jcvasquezc.github.io/academic-cv/tags/robotics/) [#prosody](https://jcvasquezc.github.io/academic-cv/tags/prosody/)
+[#SpeechRecognition](/tags/automatic-speech-recognition/) [#Deeplearning](/tags/deep-learning/) [#robotics](/tags/robotics/) [#prosody](/tags/prosody/)

@@ -39,6 +39,8 @@ hugoblox:
     doi: 10.3390/app15158589
 
 links: 
+- type: pdf
+  url: "https://www.mdpi.com/2076-3417/15/15/8589/pdf"
 - type: source
   url: "https://www.mdpi.com/2076-3417/15/15/8589"
 - type: video

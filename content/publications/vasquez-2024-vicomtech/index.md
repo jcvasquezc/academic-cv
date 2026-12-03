@@ -26,4 +26,8 @@ awards:
 hugoblox:
   ids:
     doi: 10.21437/iberspeech.2024-64
+links:
+- type: pdf
+  url: "https://www.isca-archive.org/iberspeech_2024/vasquezcorrea24_iberspeech.pdf"
+abstract: "This paper presents the Vicomtech’s submission to the Albayzín 2024 Bilingual Basque-Spanish Speech-to-Text Challenge, which involves evaluating automatic speech transcription systems on recordings of bilingual Basque Parliament plenary sessions. Seven distinct systems were developed and submitted for evaluation: one primary and six contrastive systems. This work also presents the results obtained by each transcription system on the test subset of the Tuning partition and the evaluation data, in addition to the resources needed by each system for both training and decoding processes."
 ---
