@@ -68,3 +68,8 @@ sitemap:
   _merge: deep
   changefreq: monthly
   priority: 0.5
+minify:
+  tdewolff:
+    html:
+      # Keep attribute quotes: Bing/Google verification checkers look for name="..." content="..."
+      keepQuotes: true
