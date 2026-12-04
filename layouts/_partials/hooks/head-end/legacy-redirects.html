@@ -1,0 +1,40 @@
+{{/*
+  Redirects for addresses the site used before it moved to https://jcvasquezc.github.io/
+  (repo renamed from `academic-cv` on 2026-12-03).
+
+  1. On the homepage build: publish a small redirect page at /academic-cv/<path>/ for every
+     page of the site, plus a few older addresses (e.g. /authors/admin/). Each page has a
+     canonical link and an instant refresh, which search engines treat as a permanent move.
+  2. On the 404 page: a script that forwards any other /academic-cv/... address (files,
+     anchors, query strings) to the same path without the prefix.
+*/}}
+{{- if .IsHome -}}
+  {{- $tpl := `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page moved</title><link rel="canonical" href="%[1]s"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=%[1]s"></head><body><p>This page has moved to <a href="%[1]s">%[1]s</a>.</p><script>location.replace("%[1]s"+location.hash)</script></body></html>` -}}
+  {{- $done := slice -}}
+  {{- range site.Pages -}}
+    {{- with .RelPermalink -}}
+      {{- if and (hasPrefix . "/") (hasSuffix . "/") (not (in $done .)) -}}
+        {{- $done = $done | append . -}}
+        {{- $target := absURL (strings.TrimPrefix "/" .) -}}
+        {{- $path := printf "academic-cv%sindex.html" . -}}
+        {{- (resources.FromString $path (printf $tpl $target)).Publish -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{/* Older addresses that search engines still list */}}
+  {{- range slice "authors/admin/index.html" "author/admin/index.html" -}}
+    {{- (resources.FromString . (printf $tpl (absURL ""))).Publish -}}
+  {{- end -}}
+{{- end -}}
+{{- if eq .Kind "404" -}}
+<script>
+(function () {
+  var p = location.pathname;
+  if (p.indexOf("/academic-cv/") === 0 || p === "/academic-cv") {
+    location.replace((p.slice("/academic-cv".length) || "/") + location.search + location.hash);
+  } else if (/^\/authors?\/admin\/?$/.test(p)) {
+    location.replace("/");
+  }
+})();
+</script>
+{{- end -}}
